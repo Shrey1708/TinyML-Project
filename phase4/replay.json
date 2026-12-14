@@ -1,0 +1,207 @@
+{
+  "validation_clips": 116,
+  "classes": 29,
+  "settings": [
+    {
+      "confidence": 0.55,
+      "stable": 2,
+      "release": 0.12,
+      "correct": 116,
+      "wrong": 0,
+      "silent": 0,
+      "extra_events": 0,
+      "weekday_for_other_sign": 0
+    },
+    {
+      "confidence": 0.7,
+      "stable": 2,
+      "release": 0.15,
+      "correct": 115,
+      "wrong": 0,
+      "silent": 1,
+      "extra_events": 0,
+      "weekday_for_other_sign": 0,
+      "pair_outputs": {
+        "Yesterday": {
+          "Yesterday": 4
+        },
+        "Saturday": {
+          "Saturday": 4
+        }
+      },
+      "time_of_day_outputs": {
+        "Morning": {
+          "Morning": 4
+        },
+        "Evening": {
+          "Evening": 4
+        },
+        "Night": {
+          "Night": 4
+        }
+      }
+    },
+    {
+      "confidence": 0.7,
+      "stable": 3,
+      "release": 0.18,
+      "correct": 114,
+      "wrong": 0,
+      "silent": 2,
+      "extra_events": 0,
+      "weekday_for_other_sign": 0
+    },
+    {
+      "confidence": 0.85,
+      "stable": 3,
+      "release": 0.24,
+      "correct": 111,
+      "wrong": 0,
+      "silent": 5,
+      "extra_events": 0,
+      "weekday_for_other_sign": 0
+    }
+  ],
+  "defaults": {
+    "confidence": 0.7,
+    "stable": 2,
+    "release": 0.15
+  },
+  "replay": "Shuffled cached clips with 7 repeated final samples, except no_pause",
+  "default_replay": {
+    "correct": 115,
+    "wrong": 0,
+    "silent": 1,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0,
+    "pair_outputs": {
+      "Yesterday": {
+        "Yesterday": 4
+      },
+      "Saturday": {
+        "Saturday": 4
+      }
+    },
+    "time_of_day_outputs": {
+      "Morning": {
+        "Morning": 4
+      },
+      "Evening": {
+        "Evening": 4
+      },
+      "Night": {
+        "Night": 4
+      }
+    }
+  },
+  "no_pause": {
+    "correct": 113,
+    "wrong": 1,
+    "silent": 2,
+    "extra_events": 1,
+    "weekday_for_other_sign": 0
+  },
+  "half_rate": {
+    "correct": 110,
+    "wrong": 0,
+    "silent": 6,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0
+  },
+  "one_second_hold": {
+    "correct": 111,
+    "wrong": 0,
+    "silent": 5,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0
+  },
+  "four_second_hold": {
+    "correct": 67,
+    "wrong": 12,
+    "silent": 37,
+    "extra_events": 0,
+    "weekday_for_other_sign": 4
+  },
+  "no_hands": {
+    "correct": 0,
+    "wrong": 0,
+    "silent": 116,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0
+  },
+  "limited_wrist_lowering": {
+    "correct": 113,
+    "wrong": 0,
+    "silent": 3,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0
+  },
+  "clip_edge_proxy": {
+    "minutes": 1.13531914893617,
+    "events": 0,
+    "per_minute": 0.0
+  },
+  "test_replay": {
+    "clips": 90,
+    "classes": 30,
+    "correct": 76,
+    "wrong": 5,
+    "silent": 9,
+    "extra_events": 0,
+    "weekday_for_other_sign": 0,
+    "pair_outputs": {
+      "Yesterday": {
+        "Yesterday": 3
+      },
+      "Saturday": {
+        "Saturday": 1,
+        "Sunday": 2
+      }
+    },
+    "time_of_day_outputs": {
+      "Morning": {
+        "Morning": 3
+      },
+      "Evening": {
+        "Evening": 3
+      },
+      "Night": {
+        "Night": 3
+      }
+    }
+  },
+  "simulated_scores_verifier_only": [
+    {
+      "injected_scores": {
+        "Saturday": 0.8,
+        "Yesterday": 0.2
+      },
+      "Yesterday": {
+        "Yesterday": 5,
+        "Saturday": 0,
+        "silent": 2
+      },
+      "Saturday": {
+        "Yesterday": 0,
+        "Saturday": 7,
+        "silent": 0
+      }
+    },
+    {
+      "injected_scores": {
+        "Saturday": 0.99,
+        "Yesterday": 0.01
+      },
+      "Yesterday": {
+        "Yesterday": 0,
+        "Saturday": 0,
+        "silent": 7
+      },
+      "Saturday": {
+        "Yesterday": 0,
+        "Saturday": 7,
+        "silent": 0
+      }
+    }
+  ]
+}

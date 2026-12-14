@@ -1,0 +1,30 @@
+Hello
+How are you
+Alright
+Good Morning
+Good afternoon
+Good evening
+Good night
+Thank you
+Pleased
+Sunday
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Today
+Tomorrow
+Yesterday
+Week
+Month
+Year
+Hour
+Minute
+Second
+Morning
+Afternoon
+Evening
+Night
+Time

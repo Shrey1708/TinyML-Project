@@ -1,0 +1,26 @@
+{
+  "Morning": {
+    "raised_frames": 22,
+    "missing_right_hand": 8,
+    "resting_side_detected": 8,
+    "crop_wrist_matches": 4
+  },
+  "Friday": {
+    "raised_frames": 37,
+    "missing_right_hand": 25,
+    "resting_side_detected": 25,
+    "crop_wrist_matches": 21
+  },
+  "Yesterday": {
+    "raised_frames": 31,
+    "missing_right_hand": 8,
+    "resting_side_detected": 8,
+    "crop_wrist_matches": 1
+  },
+  "Evening": {
+    "raised_frames": 13,
+    "missing_right_hand": 4,
+    "resting_side_detected": 4,
+    "crop_wrist_matches": 3
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "model": "sign_model.tflite",
+  "labels": "labels.txt",
+  "prediction": "Softmax in zero-based UTF-8 label line order. Choose the largest score.",
+  "camera": {
+    "training_width": 1920,
+    "training_height": 1080,
+    "training_fps": 25,
+    "orientation": "Upright, unmirrored, x right and y down",
+    "color": "RGB uint8",
+    "pixel_range": [0, 255]
+  },
+  "sampling": {
+    "order": "oldest to newest",
+    "time_grid": "Uniform inclusive endpoints. Center on an isolated clip or end at the latest live timestamp.",
+    "frame_selection": "Nearest timestamp, earlier on ties. Repeat endpoints outside the clip."
+  },
+  "detectors": {
+    "runtime": "MediaPipe Tasks 0.10.35, IMAGE mode, default detection thresholds",
+    "pose_model": "pose_landmarker_lite.task",
+    "hands_model": "hand_landmarker.task",
+    "max_hands": 2,
+    "pose_indices": [0, 11, 12, 13, 14, 15, 16],
+    "hand_assignment": "In image pixels minimize total distance to left and right pose wrists in that order. For one hand use its closest pose wrist.",
+    "wrist_retry": {
+      "order": ["left", "right"],
+      "crop": "For each missing hand, round 1.6 times shoulder width to an integer side, clamped to [1, min(image dimensions)]. Center on pose wrist, round origin and clamp inside image.",
+      "match": "Map crop detections to full-frame pixels. Take the closest wrist within 0.45 shoulder widths, strictly nearer this pose wrist than the opposite one and at least 0.1 shoulder widths from any other matched hand."
+    }
+  },
+  "raw_landmarks": {
+    "shape": [48, 147],
+    "dtype": "float32",
+    "channel_convention": "Zero-based slices, end excluded. All XY pairs interleaved.",
+    "0:14": "Pose XY in pixels minus shoulder midpoint, divided by max(shoulder width in pixels, 1).",
+    "14:58,58:102": "Left then right. Hand wrist XY normalized like pose, followed by 21 hand XY pairs relative to the hand wrist divided by max(pixel distance from hand point 0 to 9, 1).",
+    "102:123,123:144": "Left then right. Subtract hand world point 0 from all 21 world points, then divide each Z by max(3D length from point 0 to 9, 1e-6).",
+    "144:147": "Pose, left hand and right hand presence, each 0 or 1. Zero all channels if pose is missing. Zero a missing hand's XY, depth and flag."
+  },
+  "alignment": {
+    "height": "Minimum of the two pose wrist Y values, only on pose-present samples.",
+    "raised": "Pose present and height <= min(1.1, linear 90th percentile of valid heights minus 0.2).",
+    "interval": "First through last adjacent raised pairs including both ends. Pad by 4 samples on each side, clipped to [0,47]. Use full window if no pair or end minus start < 9.",
+    "resampling": "Uniform 48 samples including endpoints. For pose and each hand independently, interpolate linearly if present at both neighbors. Otherwise use nearest sample. Flags always use nearest. Round ties to even."
+  },
+  "classifier_features": {
+    "reference": "train_hand_gaps.classifier_inputs(raw_batch)",
+    "order": "Concatenate channel groups in the following order on each aligned frame. Use float32 without further standardization.",
+    "deltas": "Current minus previous aligned sample. Zero at the first sample or if either observation is missing for the relevant group.",
+    "0:40": [
+      "14 pose values",
+      "Left wrist minus nose XY, right wrist minus nose XY, left minus right wrist XY",
+      "Pose wrist XY deltas left then right, pose presence",
+      "Absolute left minus right wrist XY, Euclidean wrist distance",
+      "Pose wrists minus corresponding elbows XY left then right",
+      "Pose wrist XY minus clip mean computed over valid pose frames, zero where pose absent",
+      "Absolute pose wrist XY deltas left then right"
+    ],
+    "40:84,84:128": {
+      "order": "Left then right, 44 values each",
+      "wrist": "Hand wrist XY or corresponding pose wrist XY if the hand is missing",
+      "hand_scale": "Divide the wrist-relative 21 XY pairs by max(0.25, lengths to points 5,9,13,17, distance between 5 and 17), then clip each component to [-3,3].",
+      "gain": "clip((1.6 - corresponding pose wrist Y) / 0.7, 0.15, 1.0)",
+      "tips": [4, 8, 12, 16, 20],
+      "bases": [1, 5, 9, 13, 17],
+      "remaining_channels_multiplied_by_gain": [
+        "10 scaled tip XY values",
+        "10 scaled tip minus corresponding base XY values",
+        "5 tip-to-base distances divided by max(sum of three successive segment lengths from base to tip, 1e-5)",
+        "7 scaled tip distances for pairs (4,8),(8,12),(12,16),(16,20),(4,12),(4,16),(4,20)",
+        "10 scaled tip XY deltas computed before applying the current gain"
+      ]
+    },
+    "128:170": "Left and right aligned world depth channels multiplied by each hand's gain",
+    "170:172": "Left and right hand presence"
+  },
+  "quantization": {
+    "int8_input": "clip(round_to_even(features / input.scale) + input.zero_point, -128, 127)",
+    "int8_output": "(float32(output_values) - output.zero_point) * output.scale",
+    "float32_io": "Pass float32 features directly and read float32 scores."
+  }
+}

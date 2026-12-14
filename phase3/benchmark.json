@@ -1,0 +1,150 @@
+{
+  "source": "phase2\\1080p\\wrist_retry\\dense_depth\\sign_landmarks.keras",
+  "tensorflow": "2.21.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "calibration": {
+    "split": "train",
+    "clips": 282,
+    "classes": 30
+  },
+  "timing": {
+    "scope": "TFLite invoke only",
+    "threads": 1,
+    "batch_size": 1,
+    "warmup_windows": 50,
+    "timed_windows": 1160
+  },
+  "variants": {
+    "float32": {
+      "bytes": 274232,
+      "input": {
+        "shape": [
+          1,
+          48,
+          172
+        ],
+        "dtype": "float32"
+      },
+      "output": {
+        "shape": [
+          1,
+          30
+        ],
+        "dtype": "float32"
+      },
+      "median_ms": 0.0501,
+      "p95_ms": 0.07872999999999997,
+      "train": {
+        "clips": 282,
+        "correct": 282,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 1.1920928955078125e-07
+      },
+      "val": {
+        "clips": 116,
+        "correct": 116,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 3.5762786865234375e-07
+      },
+      "test": {
+        "clips": 90,
+        "correct": 83,
+        "accuracy": 0.9222222222222223,
+        "changed_from_keras": 0,
+        "max_score_difference": 4.76837158203125e-07
+      }
+    },
+    "float16": {
+      "bytes": 142976,
+      "input": {
+        "shape": [
+          1,
+          48,
+          172
+        ],
+        "dtype": "float32"
+      },
+      "output": {
+        "shape": [
+          1,
+          30
+        ],
+        "dtype": "float32"
+      },
+      "median_ms": 0.0483,
+      "p95_ms": 0.07201499999999998,
+      "train": {
+        "clips": 282,
+        "correct": 282,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 5.106627941131592e-05
+      },
+      "val": {
+        "clips": 116,
+        "correct": 116,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 0.00025767087936401367
+      },
+      "test": {
+        "clips": 90,
+        "correct": 83,
+        "accuracy": 0.9222222222222223,
+        "changed_from_keras": 0,
+        "max_score_difference": 0.00045558810234069824
+      }
+    },
+    "int8": {
+      "bytes": 82784,
+      "input": {
+        "shape": [
+          1,
+          48,
+          172
+        ],
+        "dtype": "int8",
+        "scale": 0.0336771085858345,
+        "zero_point": -3
+      },
+      "output": {
+        "shape": [
+          1,
+          30
+        ],
+        "dtype": "int8",
+        "scale": 0.00390625,
+        "zero_point": -128
+      },
+      "median_ms": 0.0132,
+      "p95_ms": 0.0181,
+      "train": {
+        "clips": 282,
+        "correct": 282,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 0.008142471313476562
+      },
+      "val": {
+        "clips": 116,
+        "correct": 116,
+        "accuracy": 1.0,
+        "changed_from_keras": 0,
+        "max_score_difference": 0.024583041667938232
+      },
+      "test": {
+        "clips": 90,
+        "correct": 83,
+        "accuracy": 0.9222222222222223,
+        "changed_from_keras": 0,
+        "max_score_difference": 0.04228439927101135
+      }
+    }
+  },
+  "selection": "Highest validation top-1 accuracy, then smallest classifier file",
+  "selected": "int8",
+  "package_bytes": 13686126
+}

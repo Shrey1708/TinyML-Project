@@ -1,0 +1,18 @@
+# Toolchains & local Python environment
+.android-tools/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Raw 5.60 GiB DSLR source videos (dataset_320x180/ holds the 25.45 MiB downscaled set)
+Days_and_Time_1of3/
+Days_and_Time_2of3/
+Days_and_Time_3of3/
+Greetings_1of2/
+Greetings_2of2/
+
+# Scratch / preview / runtime logs
+preview/
+phase4/webcam.log
+*.tmp
+*.tmp.*

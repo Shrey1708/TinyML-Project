@@ -1,0 +1,103 @@
+{
+  "seed": 42,
+  "baseline": "hand_gaps",
+  "validation_runs": {
+    "xy": [
+      {
+        "seed": 42,
+        "epochs_run": 84,
+        "selected_epoch": 66,
+        "val_loss": 0.08440116047859192,
+        "val_correct": 113,
+        "masked_val_correct": 105
+      },
+      {
+        "seed": 43,
+        "epochs_run": 58,
+        "selected_epoch": 40,
+        "val_loss": 0.11787660419940948,
+        "val_correct": 114,
+        "masked_val_correct": 104
+      },
+      {
+        "seed": 44,
+        "epochs_run": 81,
+        "selected_epoch": 63,
+        "val_loss": 0.10494370758533478,
+        "val_correct": 112,
+        "masked_val_correct": 97
+      }
+    ],
+    "xy_depth": [
+      {
+        "seed": 42,
+        "epochs_run": 74,
+        "selected_epoch": 56,
+        "val_loss": 0.03431734815239906,
+        "val_correct": 116,
+        "masked_val_correct": 112
+      },
+      {
+        "seed": 43,
+        "epochs_run": 120,
+        "selected_epoch": 104,
+        "val_loss": 0.047669440507888794,
+        "val_correct": 113,
+        "masked_val_correct": 115
+      },
+      {
+        "seed": 44,
+        "epochs_run": 77,
+        "selected_epoch": 59,
+        "val_loss": 0.09982528537511826,
+        "val_correct": 111,
+        "masked_val_correct": 108
+      }
+    ]
+  },
+  "params": 66718,
+  "input_shape": [
+    48,
+    172
+  ],
+  "train": {
+    "clips": 282,
+    "classes": 30,
+    "correct": 282,
+    "accuracy": 1.0,
+    "macro_recall_present_classes": 1.0,
+    "previous_correct": 282,
+    "gained": 0,
+    "lost": 0
+  },
+  "val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 116,
+    "accuracy": 1.0,
+    "macro_recall_present_classes": 1.0,
+    "previous_correct": 108,
+    "gained": 8,
+    "lost": 0
+  },
+  "masked_val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 112,
+    "accuracy": 0.9655172413793104,
+    "macro_recall_present_classes": 0.9655172413793104,
+    "previous_correct": 105,
+    "gained": 11,
+    "lost": 4
+  },
+  "test": {
+    "clips": 90,
+    "classes": 30,
+    "correct": 83,
+    "accuracy": 0.9222222222222223,
+    "macro_recall_present_classes": 0.9222222222222222,
+    "previous_correct": 72,
+    "gained": 14,
+    "lost": 3
+  }
+}

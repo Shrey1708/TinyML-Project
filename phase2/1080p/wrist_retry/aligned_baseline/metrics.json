@@ -1,0 +1,92 @@
+{
+  "encoder": "geometry",
+  "seed": 42,
+  "validation_runs": {
+    "motion": [
+      {
+        "seed": 42,
+        "epochs_run": 59,
+        "selected_epoch": 41,
+        "val_loss": 0.3729668855667114,
+        "val_correct": 103
+      },
+      {
+        "seed": 43,
+        "epochs_run": 74,
+        "selected_epoch": 56,
+        "val_loss": 0.4757707417011261,
+        "val_correct": 99
+      },
+      {
+        "seed": 44,
+        "epochs_run": 100,
+        "selected_epoch": 82,
+        "val_loss": 0.2746438980102539,
+        "val_correct": 106
+      }
+    ],
+    "geometry": [
+      {
+        "seed": 42,
+        "epochs_run": 56,
+        "selected_epoch": 38,
+        "val_loss": 0.16187381744384766,
+        "val_correct": 110
+      },
+      {
+        "seed": 43,
+        "epochs_run": 48,
+        "selected_epoch": 30,
+        "val_loss": 0.16163524985313416,
+        "val_correct": 112
+      },
+      {
+        "seed": 44,
+        "epochs_run": 59,
+        "selected_epoch": 41,
+        "val_loss": 0.1804155856370926,
+        "val_correct": 109
+      }
+    ]
+  },
+  "reference_validation_correct_by_seed": {
+    "42": 92,
+    "43": 96,
+    "44": 103
+  },
+  "input_shape": [
+    24,
+    115
+  ],
+  "params": 62078,
+  "train": {
+    "clips": 282,
+    "classes": 30,
+    "correct": 282,
+    "accuracy": 1.0,
+    "macro_recall_present_classes": 1.0,
+    "previous_correct": 281,
+    "gained": 1,
+    "lost": 0
+  },
+  "val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 110,
+    "accuracy": 0.9482758620689655,
+    "macro_recall_present_classes": 0.9482758620689655,
+    "previous_correct": 92,
+    "gained": 21,
+    "lost": 3
+  },
+  "test": {
+    "clips": 90,
+    "classes": 30,
+    "correct": 66,
+    "accuracy": 0.7333333333333333,
+    "macro_recall_present_classes": 0.7333333333333333,
+    "previous_correct": 60,
+    "gained": 15,
+    "lost": 9
+  }
+}

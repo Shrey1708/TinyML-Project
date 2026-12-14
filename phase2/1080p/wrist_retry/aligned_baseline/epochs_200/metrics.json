@@ -1,0 +1,54 @@
+{
+  "epochs": 200,
+  "encoder": "geometry",
+  "seed": 42,
+  "runs": [
+    {
+      "seed": 42,
+      "original_stop": 56,
+      "original_best_epoch": 38,
+      "original_correct": 110,
+      "reproduced_original": true,
+      "best_epoch": 106,
+      "best_loss": 0.13826000690460205,
+      "best_correct": 108,
+      "final_loss": 0.6520670056343079,
+      "final_correct": 103
+    },
+    {
+      "seed": 43,
+      "original_stop": 48,
+      "original_best_epoch": 30,
+      "original_correct": 112,
+      "reproduced_original": true,
+      "best_epoch": 101,
+      "best_loss": 0.14945486187934875,
+      "best_correct": 110,
+      "final_loss": 0.6433618664741516,
+      "final_correct": 101
+    },
+    {
+      "seed": 44,
+      "original_stop": 59,
+      "original_best_epoch": 41,
+      "original_correct": 109,
+      "reproduced_original": true,
+      "best_epoch": 41,
+      "best_loss": 0.1804155856370926,
+      "best_correct": 109,
+      "final_loss": 0.5282661318778992,
+      "final_correct": 104
+    }
+  ],
+  "val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 108,
+    "accuracy": 0.9310344827586207,
+    "macro_recall_present_classes": 0.9310344827586207,
+    "previous_correct": 110,
+    "gained": 2,
+    "lost": 4
+  },
+  "test_skipped": "No accuracy gain on both the fixed seed and the median seed result"
+}

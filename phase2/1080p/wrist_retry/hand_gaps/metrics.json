@@ -1,0 +1,82 @@
+{
+  "seed": 42,
+  "params": 60670,
+  "input_shape": [
+    24,
+    130
+  ],
+  "validation_runs": [
+    {
+      "seed": 42,
+      "epochs_run": 87,
+      "selected_epoch": 69,
+      "val_loss": 0.1465805172920227,
+      "previous_val_correct": 110,
+      "val_correct": 108,
+      "masked_val_correct": 105,
+      "previous_masked_val_correct": 70
+    },
+    {
+      "seed": 43,
+      "epochs_run": 57,
+      "selected_epoch": 39,
+      "val_loss": 0.206247016787529,
+      "previous_val_correct": 112,
+      "val_correct": 107,
+      "masked_val_correct": 95,
+      "previous_masked_val_correct": 58
+    },
+    {
+      "seed": 44,
+      "epochs_run": 82,
+      "selected_epoch": 64,
+      "val_loss": 0.11888167262077332,
+      "previous_val_correct": 109,
+      "val_correct": 112,
+      "masked_val_correct": 102,
+      "previous_masked_val_correct": 71
+    }
+  ],
+  "baseline": "aligned_baseline",
+  "validation_gap": "Both hands hidden in aligned samples 9 through 16 (1-based)",
+  "train": {
+    "clips": 282,
+    "classes": 30,
+    "correct": 282,
+    "accuracy": 1.0,
+    "macro_recall_present_classes": 1.0,
+    "previous_correct": 282,
+    "gained": 0,
+    "lost": 0
+  },
+  "val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 108,
+    "accuracy": 0.9310344827586207,
+    "macro_recall_present_classes": 0.9310344827586207,
+    "previous_correct": 110,
+    "gained": 4,
+    "lost": 6
+  },
+  "masked_val": {
+    "clips": 116,
+    "classes": 29,
+    "correct": 105,
+    "accuracy": 0.9051724137931034,
+    "macro_recall_present_classes": 0.9051724137931034,
+    "previous_correct": 70,
+    "gained": 40,
+    "lost": 5
+  },
+  "test": {
+    "clips": 90,
+    "classes": 30,
+    "correct": 72,
+    "accuracy": 0.8,
+    "macro_recall_present_classes": 0.8,
+    "previous_correct": 66,
+    "gained": 11,
+    "lost": 5
+  }
+}
